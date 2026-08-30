@@ -1,0 +1,19 @@
+{
+  "name": "rotalive",
+  "version": "0.1.0",
+  "description": "Rastreamento de trajeto em tempo real para streams IRL",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "simulate": "node scripts/simulate.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

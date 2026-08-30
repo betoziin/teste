@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RotaLive</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  body { display: grid; grid-template-columns: minmax(0, 460px); justify-content: center; align-content: center; min-height: 100vh; padding: 24px; }
+  .wrap { display: flex; flex-direction: column; gap: 18px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  h1 { font-size: 22px; letter-spacing: -.5px; }
+  p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-top: 8px; }
+  .list { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; }
+  .item .badge { margin-left: auto; }
+  a.btn { text-decoration: none; text-align: center; display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="dot">◉</div>RotaLive</div>
+  <div class="panel">
+    <h1>Trajeto ao vivo pros seus viewers</h1>
+    <p>Abra a página do celular pra transmitir seu GPS e compartilhe o link público do mapa no chat da live.</p>
+    <div class="list" id="list"></div>
+  </div>
+  <a class="btn" href="/track.html">Abrir página do celular</a>
+</div>
+<script>
+fetch('/api/streams').then((r) => r.json()).then((streams) => {
+  document.getElementById('list').innerHTML = streams.length
+    ? streams.map((s) => `<a class="item" href="/s/${encodeURIComponent(s.slug)}">${s.title}
+        <span class="badge${s.live ? '' : ' off'}">${s.live ? 'LIVE' : 'OFF'}</span></a>`).join('')
+    : '<p>Nenhuma transmissão ainda.</p>';
+});
+</script>
+</body>
+</html>
