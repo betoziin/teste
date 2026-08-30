@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RotaLive — trajeto ao vivo</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><div class="dot">◉</div>RotaLive</div>
+
+    <div class="streamer">
+      <div class="av"></div>
+      <div>
+        <h3 id="title">—</h3>
+        <span id="subtitle">carregando…</span>
+      </div>
+      <div class="badge off" id="badge">OFF</div>
+    </div>
+
+    <div class="grid">
+      <div class="kpi"><label>Distância</label><div id="kpi-dist">—</div></div>
+      <div class="kpi"><label>Velocidade</label><div id="kpi-speed">—</div></div>
+      <div class="kpi"><label>Tempo</label><div id="kpi-time">—</div></div>
+      <div class="kpi"><label>Viewers</label><div id="kpi-viewers">0</div></div>
+    </div>
+
+    <div>
+      <h5>Trajeto de hoje</h5>
+      <div id="timeline"><div class="step"><i></i><div><span>Aguardando primeiro ponto de GPS…</span></div></div></div>
+    </div>
+
+    <div class="share">
+      <button class="btn" id="share">Compartilhar link</button>
+      <button class="btn alt" id="download" title="Baixar trajeto (GeoJSON)">⤓</button>
+    </div>
+  </aside>
+
+  <main>
+    <div id="map"></div>
+    <div class="float top" id="gps"><i></i><span id="gps-text">Conectando…</span></div>
+    <div class="float bar">
+      <span class="lbl" id="bar-start">—</span>
+      <div class="track"><b id="bar-fill" style="width:0"></b><i id="bar-knob" style="left:0"></i></div>
+      <span class="lbl">agora</span>
+    </div>
+    <div class="toast" id="toast"></div>
+  </main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/live.js"></script>
+</body>
+</html>

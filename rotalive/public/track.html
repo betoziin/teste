@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RotaLive — transmitir GPS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  body { display: grid; grid-template-columns: minmax(0, 420px); justify-content: center; align-content: start; min-height: 100vh; padding: 28px 18px 40px; }
+  .wrap { display: flex; flex-direction: column; gap: 18px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+  label.field { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-bottom: 6px; }
+  input { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: 15px; background: #fbfbfd; }
+  input:focus { outline: 2px solid #4f46e533; border-color: var(--brand); }
+  .field + .field, .row + .row { margin-top: 14px; }
+  .state { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+  .state i { width: 9px; height: 9px; border-radius: 50%; background: var(--soft); flex: none; }
+  .state.on i { background: var(--ok); box-shadow: 0 0 0 4px #22c55e2b; }
+  .state.err i { background: var(--live); }
+  .log { margin-top: 14px; font-size: 12px; color: var(--muted); line-height: 1.7; max-height: 160px; overflow-y: auto; font-variant-numeric: tabular-nums; }
+  .btn.stop { background: var(--live); }
+  .hint { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  a { color: var(--brand); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="dot">◉</div>RotaLive · celular</div>
+
+  <div class="panel">
+    <div class="row">
+      <label class="field" for="slug">Nome da transmissão (slug)</label>
+      <input id="slug" value="beto" autocapitalize="none" autocomplete="off">
+    </div>
+    <div class="row">
+      <label class="field" for="key">Chave secreta</label>
+      <input id="key" type="password" placeholder="TRACK_KEY" autocomplete="off">
+    </div>
+    <div class="row">
+      <label class="field" for="interval">Enviar a cada (segundos)</label>
+      <input id="interval" type="number" min="2" max="120" value="5">
+    </div>
+    <div class="row share">
+      <button class="btn" id="start">Começar a transmitir</button>
+      <button class="btn stop" id="stop" style="display:none">Parar</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="state" id="state"><i></i><span id="state-text">Parado</span></div>
+    <div class="log" id="log"></div>
+  </div>
+
+  <p class="hint">
+    Mantenha esta página aberta com a tela ligada durante a live (o navegador pausa o GPS em segundo plano).
+    Link público do viewer: <a id="viewer-link" href="/s/beto" target="_blank">/s/beto</a>
+  </p>
+</div>
+<script src="/track.js"></script>
+</body>
+</html>
