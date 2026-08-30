@@ -91,37 +91,36 @@ export class TrackStore {
 
   addPoint(slug, point) {
     const stream = this.ensure(slug);
-    const at = point.at ?? Date.now();
+    // horários de exibição e de duração usam o relógio do servidor; `at` é o do aparelho
+    const receivedAt = Date.now();
     const last = stream.points.at(-1);
     const step = last ? distanceMeters(last, point) : 0;
 
     if (last && step < MIN_MOVE_M) {
-      stream.updatedAt = at;
+      stream.updatedAt = receivedAt;
       stream.battery = point.battery ?? stream.battery;
-      this.trackStop(stream, at);
+      this.trackStop(stream, receivedAt);
       this.emit(slug);
       return stream;
     }
 
-    if (!stream.live) {
-      stream.live = true;
-      stream.startedAt ??= at;
-    }
-    stream.startedAt ??= at;
+    stream.live = true;
+    stream.startedAt ??= receivedAt;
     stream.distanceM += step;
     stream.points.push({
       lat: point.lat,
       lon: point.lon,
-      at,
+      at: point.at ?? receivedAt,
+      receivedAt,
       speedKmh: point.speedKmh ?? null,
       accuracyM: point.accuracyM ?? null
     });
-    stream.updatedAt = at;
+    stream.updatedAt = receivedAt;
     stream.battery = point.battery ?? stream.battery;
-    stream.movingSince = at;
+    stream.movingSince = receivedAt;
 
     if (stream.checkpoints.length === 0) {
-      stream.checkpoints.push({ kind: 'start', at, lat: point.lat, lon: point.lon, label: null });
+      stream.checkpoints.push({ kind: 'start', at: receivedAt, lat: point.lat, lon: point.lon, label: null });
       this.labelCheckpoint(stream, stream.checkpoints[0]);
     }
 
@@ -134,7 +133,7 @@ export class TrackStore {
   trackStop(stream, at) {
     const last = stream.points.at(-1);
     if (!last) return;
-    const stillSince = stream.movingSince ?? last.at;
+    const stillSince = stream.movingSince ?? last.receivedAt ?? last.at;
     if (at - stillSince < STOP_MIN_MS) return;
     const openStop = stream.checkpoints.at(-1);
     if (openStop?.kind === 'stop' && distanceMeters(openStop, last) < 50) {
@@ -205,7 +204,7 @@ export class TrackStore {
     const pts = stream.points.slice(-2);
     if (pts.length < 2) return null;
     const [a, b] = pts;
-    const seconds = (b.at - a.at) / 1000;
+    const seconds = ((b.receivedAt ?? b.at) - (a.receivedAt ?? a.at)) / 1000;
     if (seconds <= 0) return null;
     return (distanceMeters(a, b) / seconds) * 3.6;
   }

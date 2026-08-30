@@ -1,4 +1,9 @@
 const el = (id) => document.getElementById(id);
+const GPS_ERRORS = {
+  1: 'permissão de localização negada',
+  2: 'posição indisponível',
+  3: 'tempo esgotado esperando o GPS'
+};
 const store = {
   get slug() { return localStorage.getItem('rotalive.slug') ?? 'beto'; },
   get key() { return localStorage.getItem('rotalive.key') ?? ''; },
@@ -95,7 +100,11 @@ async function start() {
   setState('Buscando GPS…');
   watchId = navigator.geolocation.watchPosition(
     (position) => { lastPosition = position; },
-    (err) => { setState(`GPS: ${err.message}`, 'err'); log(`erro de GPS: ${err.message}`); },
+    (err) => {
+      const reason = err.message || GPS_ERRORS[err.code] || `código ${err.code}`;
+      setState(`GPS: ${reason}`, 'err');
+      log(`erro de GPS: ${reason}`);
+    },
     { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 }
   );
   sendTimer = setInterval(sendPosition, seconds * 1000);
